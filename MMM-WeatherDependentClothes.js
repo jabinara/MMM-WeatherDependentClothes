@@ -227,6 +227,10 @@ Module.register("MMM-WeatherDependentClothes", {
 			
 			// check if any defined conditions doesn't match
 			var condition = cloth.conditions;
+
+			// update temp values to right unit if needed
+			condition.temp_min = this.convertToRightUnit(condition.temp_min, this.config.units);
+			condition.temp_max = this.convertToRightUnit(condition.temp_max, this.config.units);
 			
 			// Temp condition min<current<=max
 			if (typeof condition.temp_min !== "undefined"){
@@ -494,5 +498,13 @@ Module.register("MMM-WeatherDependentClothes", {
 		setTimeout(function() {
 			self.updateWeather();
 		}, nextLoad);
+	},
+
+	convertToRightUnit: function(value, unit) {
+		if (unit === "imperial") {
+			return (value * 9/5) + 32;
+		} else {
+			return value;
+		}
 	},
 });
